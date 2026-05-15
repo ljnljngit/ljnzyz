@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="en" translate="no">
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="萤火虫资源站，原酷米基地，提供多达22TB+的安卓玩机资源，包括各品牌手机的官方固件、第三方ROM、内核、TWRP、救砖包等。分类明确，免登录不限速下载。">
+<meta name="keywords" content="萤火虫资源站, 安卓, 刷机, ROM, 救砖, 小米, 华为, 一加, 三星, OPPO, 玩机, 固件下载, HyperOS, MIUI, ColorOS, Flyme, TWRP, 系统内核, 工程包">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lxgw-wenkai-webfont/1.7.0/lxgwwenkai-regular.css">
+<link rel="stylesheet" href="https://yhcres.top/res/animate.min.css">
+<script src="https://yhcres.top/res/polyfill.min.js"></script>
+
+<style>
+* {
+  font-family: "LXGW WenKai", sans-serif;
+  font-weight: bold;
+}
+
+body {
+  background: url("https://t.alcy.cc/acgapi/beij.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+@media (max-width: 800px) {
+  body {
+    background-image: url("https://img.091014.xyz/uploads/2026/04/18a6cc415fb540b5549.webp");
+  }
+}
+
+.notify-render .hope-close-button {
+  display: none;
+}
+
+.name-box .name {
+  white-space: unset !important;
+  overflow: unset !important;
+}
+
+.App {
+  min-height: 85vh;
+}
+
+.table {
+  margin: auto;
+}
+
+.footer {
+  display: none !important;
+}
+
+.hope-ui-light .obj-box.hope-stack.hope-c-dhzjXW.hope-c-PJLV.hope-c-PJLV-igScBhH-css,
+.hope-ui-light .hope-c-PJLV.hope-c-PJLV-ikSuVsl-css,
+.hope-ui-light .hope-c-ivMHWx-hZistB-cv.hope-icon-button,
+.hope-ui-light .hope-c-PJLV-ijgzmFG-css,
+.hope-ui-light .hope-c-PJLV-ieGWMbI-css,
+.hope-ui-light .hope-c-PJLV-ihVEsOa-css,
+.hope-ui-light .hope-c-PJLV-idaeksS-css,
+.hope-ui-light .hope-c-PJLV-icKsjdm-css,
+.hope-ui-light .hope-c-hrsMRY {
+  background-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.hope-ui-dark .obj-box.hope-stack.hope-c-dhzjXW.hope-c-PJLV.hope-c-PJLV-iigjoxS-css,
+.hope-ui-dark .hope-c-PJLV.hope-c-PJLV-iiuDLME-css,
+.hope-ui-dark .hope-c-ivMHWx-hZistB-cv.hope-icon-button,
+.hope-ui-dark .hope-c-PJLV-ijgzmFG-css,
+.hope-ui-dark .hope-c-PJLV-ieGWMbI-css,
+.hope-ui-dark .hope-c-PJLV-ihVEsOa-css,
+.hope-ui-dark .hope-c-PJLV-idaeksS-css,
+.hope-ui-dark .hope-c-PJLV-icKsjdm-css,
+.hope-ui-dark .hope-c-hrsMRY {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+.hope-c-PJLV-idaeksS-css,
+.hope-c-PJLV-icKsjdm-css,
+.hope-c-hrsMRY {
+  border-radius: var(--hope-radii-xl) !important;
+}
+
+.hope-ui-light pre {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.hope-ui-dark pre {
+  background-color: rgba(255, 255, 255, 0) !important;
+}
+
+.hope-c-PJLV-ikaMhsQ-css,
+.hope-c-PJLV-icKsjdm-css::after,
+.hope-c-PJLV-ifdXShc-css::after {
+  background: rgba(255, 255, 255, 0) !important;
+}
+
+.hope-ui-light .hope-c-PJLV-iiBaxsN-css,
+.hope-ui-light .hope-c-kvTTWD-hYRNAb-variant-filled,
+.hope-ui-light .hope-c-PJLV-ikEIIxw-css {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.hope-ui-dark .hope-c-PJLV-iiBaxsN-css,
+.hope-ui-dark .hope-c-kvTTWD-hYRNAb-variant-filled,
+.hope-ui-dark .hope-c-PJLV-ikEIIxw-css {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.hope-ui-light .hope-c-PJLV-ikEIIxw-css,
+.hope-ui-dark .hope-c-PJLV-ikEIIxw-css {
+  padding: var(--hope-space-1) !important;
+}
+
+.modal-container {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hope-ui-dark .modal-dialog {
+  background-color: rgb(0 0 0 / 50%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  position: relative;
+  padding: 16px 18px;
+  color: inherit;
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.adblock-header h3 {
+  color: #d32f2f;
+}
+
+.hope-ui-dark .adblock-header h3 {
+  color: #ff8a80;
+}
+
+.modal-timer {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.hope-ui-dark .modal-timer {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  max-height: min(82vh, 700px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: var(--hope-radii-xl) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.modal-header,
+.modal-footer {
+  flex: 0 0 auto;
+}
+
+.modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 18px;
+  line-height: 1.6;
+  font-size: 14px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.modal-body p {
+  margin: 0 0 12px;
+}
+
+.reason-box,
+.request-box,
+.important-note.adblock-note {
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.reason-box {
+  background-color: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.hope-ui-dark .reason-box {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.reason-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.reason-item:last-child {
+  margin-bottom: 0;
+}
+
+.reason-icon {
+  margin-right: 12px;
+  font-size: 18px;
+  min-width: 24px;
+}
+
+.request-box {
+  background-color: rgba(76, 175, 80, 0.12);
+  border-left: 4px solid #4caf50;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.request-box p {
+  margin: 0 0 8px;
+}
+
+.request-box ul {
+  margin: 8px 0 0 20px;
+  padding: 0;
+}
+
+.request-box li {
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.important-note.adblock-note {
+  padding: 14px;
+  background-color: rgba(255, 152, 0, 0.12);
+  border-left: 4px solid #ff9800;
+  color: #e65100;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.hope-ui-dark .important-note.adblock-note {
+  color: #ffcc80;
+}
+
+.modal-footer {
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 10px 20px;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #1e88e5 0%, #1976d2 100%);
+}
+
+.secondary-btn {
+  background: linear-gradient(135deg, #757575 0%, #616161 100%);
+}
+
+.primary-btn:disabled,
+.secondary-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(30, 136, 229, 0.25);
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #616161 0%, #424242 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(97, 97, 97, 0.22);
+}
+
+.ad-container {
+  max-width: 100%;
+  overflow: hidden;
+  text-align: center;
+}
+
+.ad-ins {
+  display: inline-block;
+  width: 728px;
+  height: 90px;
+  max-width: 100%;
+}
+/* 避免吃到全局粗体 */
+#vps-sponsor-banner,
+#vps-sponsor-banner * {
+  font-weight: normal !important;
+}
+
+/* 两个赞助商整体布局 */
+#vps-sponsor-banner .vps-sponsor-items {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+/* 单个赞助商 */
+#vps-sponsor-banner .vps-sponsor-item {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  padding: 2px 0;
+}
+
+/* 两个赞助商之间的分隔 */
+#vps-sponsor-banner .vps-sponsor-item + .vps-sponsor-item {
+  padding-left: 18px;
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.hope-ui-dark #vps-sponsor-banner .vps-sponsor-item + .vps-sponsor-item {
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* logo 外层 */
+#vps-sponsor-banner .vps-logo-wrap {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  line-height: 1;
+}
+
+/* 不同赞助商 logo 尺寸 */
+#vps-sponsor-banner .vps-logo-wrap-vps {
+  width: 120px;
+}
+
+#vps-sponsor-banner .vps-logo-wrap-peekabo {
+  width: 140px;
+}
+
+/* logo 图片 */
+#vps-sponsor-banner .vps-sponsor-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+#vps-sponsor-banner .vps-logo-wrap-vps .vps-sponsor-logo {
+  max-height: 30px;
+}
+
+#vps-sponsor-banner .vps-logo-wrap-peekabo .vps-sponsor-logo {
+  max-height: 32px;
+}
+
+/* 文案 */
+#vps-sponsor-banner .vps-sponsor-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: normal;
+  word-break: break-word;
+}
+
+#vps-sponsor-banner .vps-sponsor-text strong {
+  color: #1a73e8;
+  font-weight: 700 !important;
+}
+
+.hope-ui-dark #vps-sponsor-banner .vps-sponsor-text {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* 关闭按钮 */
+#vps-sponsor-banner .vps-sponsor-close,
+#vps-sponsor-banner button.vps-sponsor-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 22px !important;
+  min-width: 22px !important;
+  max-width: 22px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  max-height: 22px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: #666 !important;
+  font-size: 14px !important;
+  font-family: inherit !important;
+  font-weight: normal !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  box-shadow: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+
+  cursor: pointer;
+  z-index: 3;
+}
+
+#vps-sponsor-banner .vps-sponsor-close:hover {
+  background: rgba(0, 0, 0, 0.12) !important;
+}
+
+.hope-ui-dark #vps-sponsor-banner .vps-sponsor-close {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.hope-ui-dark #vps-sponsor-banner .vps-sponsor-close:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* 手机端：自动换成两行 */
+@media (max-width: 900px) {
+  #vps-sponsor-banner .vps-sponsor-items {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  #vps-sponsor-banner .vps-sponsor-item {
+    flex: 1 1 100%;
+  }
+
+  #vps-sponsor-banner .vps-sponsor-item + .vps-sponsor-item {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .hope-ui-dark #vps-sponsor-banner .vps-sponsor-item + .vps-sponsor-item {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
+@media (max-width: 768px) {
+  #vps-sponsor-banner.vps-sponsor-banner {
+    padding: 8px 34px 8px 10px;
+    margin-bottom: 10px;
+    border-radius: 10px !important;
+  }
+
+  #vps-sponsor-banner .vps-sponsor-item {
+    gap: 10px;
+  }
+
+  #vps-sponsor-banner .vps-logo-wrap-vps {
+    width: 96px;
+  }
+
+  #vps-sponsor-banner .vps-logo-wrap-peekabo {
+    width: 112px;
+  }
+
+  #vps-sponsor-banner .vps-logo-wrap-vps .vps-sponsor-logo {
+    max-height: 24px;
+  }
+
+  #vps-sponsor-banner .vps-logo-wrap-peekabo .vps-sponsor-logo {
+    max-height: 24px;
+  }
+
+  #vps-sponsor-banner .vps-sponsor-text {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  #vps-sponsor-banner .vps-sponsor-close,
+  #vps-sponsor-banner button.vps-sponsor-close {
+    top: 6px;
+    right: 6px;
+    width: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    height: 20px !important;
+    min-height: 20px !important;
+    max-height: 20px !important;
+    font-size: 13px !important;
+  }
+}
+#vps-sponsor-banner.vps-sponsor-banner {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  box-sizing: border-box;
+  align-self: stretch;
+  margin: 0 0 12px 0;
+  padding: 10px 42px 10px 14px;
+  background-color: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: var(--hope-radii-xl) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.hope-ui-dark #vps-sponsor-banner.vps-sponsor-banner {
+  background-color: rgb(0 0 0 / 50%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: var(--hope-radii-xl) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: none !important;
+}
+
+</style>
+    <meta charset="utf-8" >
+    <meta name="viewport" content="width=device-width, initial-scale=1" >
+    <meta name="referrer" content="same-origin" >
+    <meta name="generator" content="OpenList" >
+    <meta name="theme-color" content="#000000" >
+    <meta name="google" content="notranslate" >
+    <link href="/manifest.json" rel="manifest" >
+    <meta name="apple-mobile-web-app-capable" content="yes" >
+    <meta name="apple-mobile-web-app-title" content="OpenList" >
+    <link rel="apple-touch-icon" href="https://yhcres.top/res/favicon_yhc.ico" >
+    <link       rel="shortcut icon"
+      type="image/ico"
+      href="https://yhcres.top/res/favicon_yhc.ico"
+    >
+    <title>萤火虫资源站</title>
+    <script>
+      window.OPENLIST_CONFIG = {
+        cdn: '',
+        base_path: '/',
+        api: undefined,
+        main_color: '#1890ff',
+      }
+      window.__dynamic_base__ = window.OPENLIST_CONFIG.cdn || ""
+    </script>
+    
+    
+    
+    
+    
+    
+    
+    
+    <script type="module">import'data:text/javascript,if(!import.meta.resolve)throw Error("import.meta.resolve not supported")';import.meta.url;import("_").catch(()=>1);(async function*(){})().next();window.__vite_is_modern_browser=true</script>
+    <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src= window.__dynamic_base__+e.getAttribute('data-src'),n.onload=function(){System.import( window.__dynamic_base__+document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+
+    <div id="adblock-modal" class="modal-container" style="display: none;">
+  <div class="modal-backdrop"></div>
+
+  <div class="modal-dialog animate__animated animate__shake">
+    <div class="modal-header adblock-header">
+      <h3>⚠️ 检测到广告拦截器</h3>
+      <div class="modal-timer" id="adblock-countdown">3</div>
+    </div>
+
+    <div class="modal-body">
+      <p><strong>尊敬的用户：</strong></p>
+      <p>我们检测到您使用了广告拦截器。我们理解您对广告的顾虑，但请您了解：</p>
+
+      <div class="reason-box">
+        <div class="reason-item">
+          <span class="reason-icon">💰</span>
+          <span>广告收入是我们维持网站运营的主要来源</span>
+        </div>
+        <div class="reason-item">
+          <span class="reason-icon">🖥️</span>
+          <span>服务器费用、带宽成本需要持续投入</span>
+        </div>
+        <div class="reason-item">
+          <span class="reason-icon">🔧</span>
+          <span>为您提供免费的工具和服务需要资金支持</span>
+        </div>
+      </div>
+
+      <div class="request-box">
+        <p><strong>我们恳请您：</strong></p>
+        <ul>
+          <li>将本站添加到广告拦截器的白名单中</li>
+          <li>或者暂时关闭广告拦截器</li>
+          <li>支持我们继续为大家提供免费服务</li>
+        </ul>
+      </div>
+
+      <div class="important-note adblock-note">
+        温馨提示：我们承诺不投放恶意广告，所有广告都经过筛选，请放心将本站加入白名单！
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button id="close-adblock" class="primary-btn" disabled>我已关闭广告拦截器</button>
+      <button id="ignore-adblock" class="secondary-btn" disabled>暂时忽略</button>
+    </div>
+  </div>
+</div>
+
+<div id="vps-sponsor-banner" class="vps-sponsor-banner" style="display: none;">
+  <button type="button" id="vps-sponsor-close" class="vps-sponsor-close" aria-label="关闭赞助">×</button>
+
+  <div class="vps-sponsor-items">
+    <a href="https://vps.town/" target="_blank" rel="noopener noreferrer" class="vps-sponsor-item">
+      <span class="vps-logo-wrap vps-logo-wrap-vps">
+        <img
+          src="https://img.scdn.io/i/68ea027b207e7_1760166523.webp"
+          alt="VPS.Town Logo"
+          class="vps-sponsor-logo"
+        />
+      </span>
+      <span class="vps-sponsor-text">
+        本站服务器由 <strong>VPS.Town</strong> 赞助
+      </span>
+    </a>
+
+    <a href="https://peekabo.io/" target="_blank" rel="noopener noreferrer" class="vps-sponsor-item">
+      <span class="vps-logo-wrap vps-logo-wrap-peekabo">
+        <img
+          src="https://img.scdn.io/i/69e0adbc3a415_1776332220.webp"
+          alt="Peekabo CDN Logo"
+          class="vps-sponsor-logo"
+        />
+      </span>
+      <span class="vps-sponsor-text">
+        本站加速与防御[CDN] 由 <strong>Peekabo CDN</strong> 赞助提供
+      </span>
+    </a>
+  </div>
+</div>
+
+<script>
+  (function () {
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function loadThirdPartyScripts() {
+      setTimeout(() => {
+        const adScript = document.createElement("script");
+        adScript.src =
+          "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6142296709576047";
+        adScript.async = true;
+        document.head.appendChild(adScript);
+
+        const gtagScript = document.createElement("script");
+        gtagScript.src = "https://www.googletagmanager.com/gtag/js?id=G-CRS8VJM9LY";
+        gtagScript.async = true;
+        document.head.appendChild(gtagScript);
+
+        gtagScript.onload = () => {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag("js", new Date());
+          gtag("config", "G-CRS8VJM9LY");
+        };
+
+        const cfScript = document.createElement("script");
+        cfScript.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        cfScript.defer = true;
+        cfScript.setAttribute(
+          "data-cf-beacon",
+          '{"token": "e66508dfedd24d74a7efbc8cc7bcd723"}'
+        );
+        document.head.appendChild(cfScript);
+      }, 1000);
+    }
+
+    function showAdblockModal() {
+      const modalContainer = $("adblock-modal");
+      const closeBtn = $("close-adblock");
+      const ignoreBtn = $("ignore-adblock");
+      const countdown = $("adblock-countdown");
+
+      if (!modalContainer || !closeBtn || !ignoreBtn || !countdown) return;
+
+      modalContainer.style.display = "flex";
+      closeBtn.disabled = true;
+      ignoreBtn.disabled = true;
+      countdown.textContent = "3";
+
+      let timeRemaining = 3;
+
+      const timer = setInterval(() => {
+        timeRemaining -= 1;
+        countdown.textContent = String(Math.max(timeRemaining, 0));
+
+        if (timeRemaining <= 0) {
+          clearInterval(timer);
+          countdown.textContent = "✓";
+          closeBtn.disabled = false;
+          ignoreBtn.disabled = false;
+        }
+      }, 1000);
+
+      function closeModal(animationClass) {
+        if (timeRemaining > 0) return;
+
+        const dialog = modalContainer.querySelector(".modal-dialog");
+        if (!dialog) {
+          modalContainer.style.display = "none";
+          return;
+        }
+
+        dialog.classList.remove("animate__shake");
+        dialog.classList.add(animationClass);
+
+        setTimeout(() => {
+          modalContainer.style.display = "none";
+          dialog.classList.remove(animationClass);
+        }, 500);
+      }
+
+      closeBtn.addEventListener("click", () => closeModal("animate__fadeOutUp"), {
+        once: true
+      });
+
+      ignoreBtn.addEventListener("click", () => closeModal("animate__fadeOutDown"), {
+        once: true
+      });
+    }
+
+    function detectAdBlock() {
+      setTimeout(() => {
+        const adCheck = document.createElement("script");
+        adCheck.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js";
+        adCheck.async = true;
+
+        adCheck.onload = () => {
+          adCheck.remove();
+        };
+
+        adCheck.onerror = () => {
+          showAdblockModal();
+          adCheck.remove();
+        };
+
+        document.head.appendChild(adCheck);
+      }, 3000);
+    }
+
+    function initSponsorBanner() {
+      const banner = $("vps-sponsor-banner");
+      if (!banner) return;
+
+      function closeBannerTemporarily() {
+        banner.style.display = "none";
+      }
+
+      function syncSponsorWidth() {
+        const breadcrumb = document.querySelector("nav[aria-label='breadcrumb']");
+        if (!breadcrumb || banner.style.display === "none") return;
+
+        banner.style.width = breadcrumb.offsetWidth + "px";
+        banner.style.maxWidth = breadcrumb.offsetWidth + "px";
+      }
+
+      function mountSponsor() {
+        const breadcrumb = document.querySelector("nav[aria-label='breadcrumb']");
+        if (!breadcrumb) return false;
+
+        const targetParent = breadcrumb.parentElement;
+        if (!targetParent) return false;
+
+        if (banner.parentElement !== targetParent || banner.nextElementSibling !== breadcrumb) {
+          targetParent.insertBefore(banner, breadcrumb);
+        }
+
+        banner.style.display = "block";
+        syncSponsorWidth();
+
+        const closeBtn = $("vps-sponsor-close");
+        if (closeBtn && !closeBtn.dataset.bound) {
+          closeBtn.dataset.bound = "1";
+          closeBtn.addEventListener("click", closeBannerTemporarily);
+        }
+
+        return true;
+      }
+
+      if (mountSponsor()) {
+        syncSponsorWidth();
+      }
+
+      const observer = new MutationObserver(() => {
+        if (mountSponsor()) {
+          syncSponsorWidth();
+        }
+      });
+
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true
+      });
+
+      window.addEventListener("resize", syncSponsorWidth);
+
+      setTimeout(() => observer.disconnect(), 20000);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      initSponsorBanner();
+    });
+
+    window.addEventListener("load", function () {
+      loadThirdPartyScripts();
+      detectAdBlock();
+    });
+  })();
+</script>
+    <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
+    
+    <script nomodule crossorigin id="vite-legacy-entry" data-src="/assets/index-legacy-snGFeJGC.js"></script>
+    <script>
+(function(){
+var preloads = [{"parentTagName":"head","tagName":"script","attrs":{"type":"module","crossorigin":"","src":"/assets/index-LU7UZOdP.js"}},{"parentTagName":"head","tagName":"link","attrs":{"rel":"modulepreload","crossorigin":"","href":"/assets/chunk-DseTPa7n.js"}},{"parentTagName":"head","tagName":"link","attrs":{"rel":"modulepreload","crossorigin":"","href":"/assets/preload-helper-BZsl5WQr.js"}},{"parentTagName":"head","tagName":"link","attrs":{"rel":"modulepreload","crossorigin":"","href":"/assets/en-hZ0-9BhI.js"}},{"parentTagName":"head","tagName":"link","attrs":{"rel":"modulepreload","crossorigin":"","href":"/assets/zh-CN-CQIa8LaP.js"}},{"parentTagName":"head","tagName":"link","attrs":{"rel":"modulepreload","crossorigin":"","href":"/assets/zh-TW-BdOC7TgM.js"}},{"parentTagName":"head","tagName":"link","attrs":{"rel":"modulepreload","crossorigin":"","href":"/assets/store-lTnl42_k.js"}},{"parentTagName":"head","tagName":"link","attrs":{"rel":"stylesheet","crossorigin":"","href":"/assets/index-Bpb1jTBr.css"}},{"parentTagName":"body","tagName":"script","attrs":{"nomodule":"","crossorigin":"","id":"vite-legacy-polyfill","data-src":"/assets/polyfills-legacy-h7H8XqQx.js"}}];
+function setAttribute(target, attrs) {
+for (var key in attrs) {
+  target.setAttribute(key, attrs[key]);
+}
+return target;
+};
+for(var i = 0; i < preloads.length; i++){
+var item = preloads[i]
+var childNode = document.createElement(item.tagName);
+setAttribute(childNode, item.attrs)
+if( window.__dynamic_base__) {
+  if(item.tagName == 'link') {
+    setAttribute(childNode, { href:  window.__dynamic_base__ + item.attrs.href })
+  } else if (item.tagName == 'script') {
+    setAttribute(childNode, { src:  window.__dynamic_base__ + item.attrs.src })
+  }
+}
+document.getElementsByTagName(item.parentTagName)[0].appendChild(childNode);
+}
+})();
+</script>
+</body>
+
+</html>
